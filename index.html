@@ -217,6 +217,14 @@
 
   <div class="section">
     <div class="section-title">🟠 18일까지 (12/18)</div>
+    <div class="task" data-tid="pharm" onclick="toggle('pharm')">
+      <div class="circle"></div>
+      <div class="task-body">
+        <div class="task-title">약국 촬영</div>
+        <div class="task-meta">📋 공통 · 12/18(목) 16:00~19:00</div>
+      </div>
+      <span class="badge orange">내일</span>
+    </div>
     <div class="task" data-tid="conn1" onclick="toggle('conn1')">
       <div class="circle"></div>
       <div class="task-body">
@@ -762,7 +770,7 @@
 </div>
 
 <script>
-  const TASK_IDS = ['amp1','amp2','amp3','amp4','conn1','conn2','s0','s00','s1','s2','s3','c1','c3','grm','c6','sot1','sot2','loop1','aust1','hyoja1','park1','udp1','udp2'];
+  const TASK_IDS = ['amp1','amp2','amp3','amp4','conn1','conn2','s0','s00','s1','s2','s3','c1','c3','grm','c6','sot1','sot2','loop1','aust1','hyoja1','park1','udp1','udp2','pharm'];
   const TOTAL = TASK_IDS.length;
   const doneSet = new Set();
 
