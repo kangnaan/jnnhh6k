@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>브랜드별 할 일 (12/15~16 회의)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    background: #f4f4f6;
+    color: #1a1a2e;
+    min-height: 100vh;
+  }
+  header {
+    background: #1a1a2e;
+    color: #fff;
+    padding: 18px 20px 14px;
+  }
+  header h1 { font-size: 1.05rem; font-weight: 700; }
+  header .sub { font-size: 0.75rem; opacity: 0.55; margin-top: 3px; }
+
+  .total-bar {
+    background: #fff;
+    padding: 14px 20px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .total-bar .lbl { font-size: 0.78rem; color: #888; white-space: nowrap; }
+  .prog-wrap { flex: 1; }
+  .prog-track { background: #eee; border-radius: 20px; height: 6px; overflow: hidden; }
+  .prog-fill { height: 100%; background: linear-gradient(90deg,#5b4fcf,#8b7de0); border-radius: 20px; transition: width .3s; }
+  .prog-cnt { font-size: 0.78rem; color: #5b4fcf; font-weight: 700; white-space: nowrap; }
+
+  .tabs {
+    display: flex;
+    background: #fff;
+    border-bottom: 1px solid #e0e0e8;
+    padding: 0 12px;
+    gap: 2px;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .tab {
+    padding: 11px 14px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    color: #888;
+    flex-shrink: 0;
+  }
+  .tab.active { color: #1a1a2e; border-bottom-color: #5b4fcf; }
+
+  .content { display: none; padding: 16px; max-width: 640px; margin: 0 auto; }
+  .content.active { display: block; }
+
+  .brand-header {
+    background: #1a1a2e;
+    color: #fff;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+  .brand-header .name { font-size: 1rem; font-weight: 700; }
+  .brand-header .desc { font-size: 0.75rem; opacity: 0.55; margin-top: 3px; }
+
+  .section {
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 4px rgba(0,0,0,.05);
+  }
+  .section-title {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    color: #aaa;
+    margin-bottom: 10px;
+  }
+
+  .task {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid #f2f2f6;
+    cursor: pointer;
+    user-select: none;
+  }
+  .task:last-child { border-bottom: none; padding-bottom: 0; }
+  .task:first-child { padding-top: 0; }
+
+  .circle {
+    width: 20px; height: 20px; min-width: 20px;
+    border-radius: 50%;
+    border: 2px solid #d0d0dc;
+    margin-top: 1px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all .15s;
+  }
+  .task.done .circle {
+    background: #5b4fcf;
+    border-color: #5b4fcf;
+  }
+  .task.done .circle::after {
+    content: '';
+    width: 5px; height: 9px;
+    border: 2px solid #fff;
+    border-top: none; border-left: none;
+    transform: rotate(45deg) translate(-1px,-1px);
+    display: block;
+  }
+
+  .task-body { flex: 1; }
+  .task-title { font-size: 0.88rem; font-weight: 500; line-height: 1.4; }
+  .task.done .task-title { text-decoration: line-through; color: #bbb; }
+  .task-meta { font-size: 0.74rem; color: #aaa; margin-top: 2px; }
+
+  .badge {
+    font-size: 0.68rem; font-weight: 700;
+    padding: 2px 7px; border-radius: 20px;
+    white-space: nowrap; flex-shrink: 0; margin-top: 2px;
+  }
+  .red { background: #fff0f0; color: #e53935; }
+  .orange { background: #fff4e6; color: #e65100; }
+  .yellow { background: #fffde7; color: #f9a825; }
+  .blue { background: #e8f4ff; color: #1565c0; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>브랜드별 할 일</h1>
+  <div class="sub">12/15 본부 회의 · 12/16 착한구두 회의 기반</div>
+</header>
+
+<div class="total-bar">
+  <span class="lbl">전체 진행률</span>
+  <div class="prog-wrap">
+    <div class="prog-track"><div class="prog-fill" id="total-fill" style="width:0%"></div></div>
+  </div>
+  <span class="prog-cnt" id="total-cnt">0 / 21</span>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="switchTab('shoes')">👟 착한구두</div>
+  <div class="tab" onclick="switchTab('amp')">💊 앰플</div>
+  <div class="tab" onclick="switchTab('conn')">🔗 커넥팅</div>
+  <div class="tab" onclick="switchTab('sot')">🍲 솔고집</div>
+  <div class="tab" onclick="switchTab('loop')">🔁 루프808</div>
+  <div class="tab" onclick="switchTab('aust')">🇦🇹 오스트리아애플</div>
+  <div class="tab" onclick="switchTab('hyoja')">🏠 효자동</div>
+  <div class="tab" onclick="switchTab('park')">🥩 박신혜양대생</div>
+  <div class="tab" onclick="switchTab('udaepo')">🍺 우대포</div>
+  <div class="tab" onclick="switchTab('common')">📋 공통</div>
+  <div class="tab" onclick="switchTab('ai')">🤖 AI 도입</div>
+</div>
+
+<!-- 착한구두 -->
+<div class="content active" id="tab-shoes">
+  <div class="brand-header">
+    <div class="name">👟 착한구두</div>
+    <div class="desc">12/16 회의 · 콘텐츠 방향 개선</div>
+  </div>
+  <div class="section">
+    <div class="section-title">🔴 우선</div>
+    <div class="task" id="t-s0" onclick="toggle('t-s0')">
+      <div class="circle"></div>
+      <div class="task-body">
+        <div class="task-title">샤오홍슈 가이드 수정</div>
+        <div class="task-meta">착한구두 · 샤오홍슈 맞춤 가이드</div>
+      </div>
+      <span class="badge orange">12/31까지</span>
+    </div>
+    <div class="task" id="t-s00" onclick="toggle('t-s00')">
+      <div class="circle"></div>
+      <div class="task-body">
+        <div class="task-title">인스타그램 일본 온오프라인 가이드 수정</div>
+        <div class="task-meta">착한구두 · 일본 온오프라인 맞춤</div>
+      </div>
+      <span class="badge orange">12/31까지</span>
+    </div>
+    <div class="task" id="t-s1" onclick="toggle('t-s1')">
+      <div class="circle"></div>
+      <div class="task-body">
+        <div class="task-title">착장 + 신발 착용 모습 중심으로 가이드 수정</div>
+        <div class="task-meta">브이로그 → 저장급 콘텐츠로 전환</div>
+      </div>
+      <span class="badge red">우선</span>
+    </div>
+    <div class="task" id="t-s2" onclick="toggle('t-s2')">
+      <div class="circle"></div>
+      <div class="task-body">
+        <div class="task-title">시청 완료율(시곤) 개선 방안 마련</div>
+        <div class="task-meta">저장·댓글은 나오나 매출 연결 안 됨</div>
+      </div>
+      <span class="badge red">우선</span>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title">🟠 이번 주~1월</div>
+    <div class="task" id="t-s3" onclick="toggle('t-s3')">
+      <div class="circle"></div>
+      <div class="task-body">
+        <div class="task-title">봄 상품 콘텐츠 1~2월 초 미리 준비</div>
+        <div class="task-meta">설 기준으로 봄 상품 플레이스 미리 깔기</div>
+      </div>
+      <span class="badge orange">1~2월</span>
+    </div>
+  </div>
+</div>
+
+<!-- 앰플레이그라운드 -->
+<div class="content" id="tab-amp">
+  <div class="brand-header">
+    <div class="name">💊 앰플레이그라운드</div>
+    <div class="desc">현재 시즌 진행 중 · 결과 보고 필요</div>
+  </div>
+  <div class="section">
+    <div class="section-title">🔴 긴급 — 오늘</div>
+    <div class="task" id="t-amp1" onclick="toggle('t-amp1')">
+      <div class="circle"></div>
+      <div class="task-body">
+        <div class="task-title">현재 조회수 · 결과 수치 정리</div>
+        <div class="task-meta">현재 시즌 성과 데이터 취합</div>
+      </div>
+      <span class="badge red">오늘</span>
+    </div>
+    <div class="task" id="t-amp2" onclick="toggle('t-amp2')">
+      <div class="circle"></div>
+      <div class="task-body">
+        <div class="task-title">결과 슬랙 보고</div>
+        <div class="task-meta">대표가 현황 파악할 수 있도록</div>
+      </div>
+      <span class="badge red">오늘</span>
+    </div>
+    <div class="task" id="t-amp3" onclick="toggle('t-amp3')">
+      <div class="circle"></div>
+      <div class="task-body">
+        <div class="task-title">입금 처리</div>
+        <div class="task-meta">앰플레이그라운드 정산 입금</div>
+      </div>
+      <span class="badge red">오늘</span>
+    </div>
+    <div class="task" id="t-amp4" onclick="toggle('t-amp4')">
+      <div class="circle"></div>
+      <div class="task-body">
+        <div class="task-title">서울권 추가 시딩 — 일정 확정</div>
+        <div class="task-meta">20일 촬영 목표 · 오늘(17일)까지 일정 잡기</div>
+      </div>
+      <span class="badge red">오늘 마감</span>
+    </div>
+  </div>
+</div>
+
+<!-- 커넥팅 -->
+<div class="content" id="tab-conn">
+  <div class="brand-header">
+    <div class="name">🔗 커넥팅</div>
+    <div class="desc">잘 된 이유 분석 필요</div>
+  </div>
+  <div class="section">
+    <div class="section-title">🟠 18일까지</div>
+    <div class="task" id="t-conn1" onclick="toggle('t-conn1')">
+      <div class="circle"></div>
+      <div class="task-body">
+        <div class="task-title">커넥팅 잘 된 이유 분석</div>
+        <div class="task-meta">우리 콘텐츠와 뭐가 다른지 비교</div>
+      </div>
+      <span class="badge orange">18일까지</span>
+    </div>
+    <div class="task" id="t-conn2" onclick="toggle('t-conn2')">
+      <div class="circle"></div>
+      <div class="task-body">
+        <div class="task-title">분석 내용 슬랙 보고</div>
+        <div class="task-meta">대표 확인 후 댓글로 소통 예정</div>
+      </div>
+      <span class="badge orange">18일까지</span>
+    </div>
+  </div>
+</div>
+
+<!-- 솔고집 -->
+<div class="content" id="tab-sot">
+  <div class="brand-header">
+    <div class="name">🍲 솔고집</div>
+    <div class="desc">18일까지</div>
+  </div>
+  <div class="section">
+    <div class="section-title">🔴 18일까지</div>
+    <div class="task" id="t-sot1" onclick="toggle('t-sot1')">
+      <div class="circle"></div>
+      <div class="task-body">
+        <div class="task-title">가이드라인 강화</div>
+        <div class="task-meta">솔고집 콘텐츠 가이드라인 작성·강화</div>
+      </div>
+      <span class="badge red">18일</span>
+    </div>
+    <div class="task" id="t-sot2" onclick="toggle('t-sot2')">
+      <div class="circle"></div>
+      <div class="task-body">
+        <div class="task-title">메뉴 비주얼 개선</div>
+        <div class="task-meta">메뉴 비주얼 콘텐츠 방향 개선</div>
+      </div>
+      <span class="badge red">18일</span>
+    </div>
+  </div>
+</div>
+
+<!-- 루프808 -->
+<div class="content" id="tab-loop">
+  <div class="brand-header">
+    <div class="name">🔁 루프808</div>
+    <div class="desc">18일까지</div>
+  </div>
+  <div class="section">
+    <div class="section-title">🔴 18일까지</div>
+    <div class="task" id="t-loop1" onclick="toggle('t-loop1')">
+      <div class="circle"></div>
+      <div class="task-body">
+        <div class="task-title">가이드 제작</div>
+        <div class="task-meta">루프808 콘텐츠 가이드 제작</div>
+      </div>
+      <span class="badge red">18일</span>
+    </div>
+  </div>
+</div>
+
+<!-- 오스트리아앰플 -->
+<div class="content" id="tab-aust">
+  <div class="brand-header">
+    <div class="name">🇪🇸 오스트리아앰플</div>
+    <div class="desc">18일까지</div>
+  </div>
+  <div class="section">
+    <div class="section-title">🔴 18일까지</div>
+    <div class="task" id="t-aust1" onclick="toggle('t-aust1')">
+      <div class="circle"></div>
+      <div class="task-body">
+        <div class="task-title">가이드 제작</div>
+        <div class="task-meta">오스트리아앰플 콘텐츠 가이드 제작</div>
+      </div>
+      <span class="badge red">18일</span>
+    </div>
+  </div>
+</div>
+
+<!-- 효자동 -->
+<div class="content" id="tab-hyoja">
+  <div class="brand-header">
+    <div class="name">🏠 효자동</div>
+    <div class="desc">12/31까지</div>
+  </div>
+  <div class="section">
+    <div class="section-title">🟠 12/31까지</div>
+    <div class="task" id="t-hyoja1" onclick="toggle('t-hyoja1')">
+      <div class="circle"></div>
+      <div class="task-body">
+        <div class="task-title">가이드라인 제작</div>
+        <div class="task-meta">효자동 콘텐츠 가이드라인 제작</div>
+      </div>
+      <span class="badge orange">12/31</span>
+    </div>
+  </div>
+</div>
+
+<!-- 박신혜양대생 -->
+<div class="content" id="tab-park">
+  <div class="brand-header">
+    <div class="name">🥩 박신혜양대생</div>
+    <div class="desc">12/31까지</div>
+  </div>
+  <div class="section">
+    <div class="section-title">🟠 12/31까지</div>
+    <div class="task" id="t-park1" onclick="toggle('t-park1')">
+      <div class="circle"></div>
+      <div class="task-body">
+        <div class="task-title">가이드라인 제작</div>
+        <div class="task-meta">박신혜양대생 콘텐츠 가이드라인 제작</div>
+      </div>
+      <span class="badge orange">12/31</span>
+    </div>
+  </div>
+</div>
+
+<!-- 우대포 -->
+<div class="content" id="tab-udaepo">
+  <div class="brand-header">
+    <div class="name">🍺 우대포</div>
+    <div class="desc">12/31까지</div>
+  </div>
+  <div class="section">
+    <div class="section-title">🟠 12/31까지</div>
+    <div class="task" id="t-udp1" onclick="toggle('t-udp1')">
+      <div class="circle"></div>
+      <div class="task-body">
+        <div class="task-title">메뉴 기획</div>
+        <div class="task-meta">우대포 메뉴 콘텐츠 기획</div>
+      </div>
+      <span class="badge orange">12/31</span>
+    </div>
+    <div class="task" id="t-udp2" onclick="toggle('t-udp2')">
+      <div class="circle"></div>
+      <div class="task-body">
+        <div class="task-title">가이드라인 제작</div>
+        <div class="task-meta">우대포 콘텐츠 가이드라인 제작</div>
+      </div>
+      <span class="badge orange">12/31</span>
+    </div>
+  </div>
+</div>
+
+<!-- 공통 -->
+<div class="content" id="tab-common">
+  <div class="brand-header">
+    <div class="name">📋 공통 업무</div>
+    <div class="desc">브랜드 무관 · 전체 업무 관리</div>
+  </div>
+  <div class="section">
+    <div class="section-title">🔴 오늘</div>
+    <div class="task" id="t-c1" onclick="toggle('t-c1')">
+      <div class="circle"></div>
+      <div class="task-body">
+        <div class="task-title">업무 타임라인 정리 → 슬랙 보고</div>
+        <div class="task-meta">현재 뭘 하고 있는지 대표가 파악할 수 있게</div>
+      </div>
+      <span class="badge red">오늘</span>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title">🟠 이번 주</div>
+    <div class="task" id="t-c3" onclick="toggle('t-c3')">
+      <div class="circle"></div>
+      <div class="task-body">
+        <div class="task-title">국내 업무 마무리</div>
+        <div class="task-meta">CS 과부하 · 최대한 빠르게 처리</div>
+      </div>
+      <span class="badge orange">빠르게</span>
+    </div>
+    <div class="task" id="t-grm" onclick="toggle('t-grm')">
+      <div class="circle"></div>
+      <div class="task-body">
+        <div class="task-title">그릴미 스킬 심층 인터뷰 (2~3시간)</div>
+        <div class="task-meta">깃허브 그릴미 스킬 활용 · 8문항 딥하게 진행</div>
+      </div>
+      <span class="badge orange">이번 주</span>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title">🟡 꾸준히</div>
+    <div class="task" id="t-c6" onclick="toggle('t-c6')">
+      <div class="circle"></div>
+      <div class="task-body">
+        <div class="task-title">Claude와 대화하면서 업무 기록 남기기</div>
+        <div class="task-meta">GitHub·시트 작업 시 AI 기본 도구 활용</div>
+      </div>
+      <span class="badge yellow">지속</span>
+    </div>
+  </div>
+</div>
+
+<!-- AI 도입 방향 -->
+<div class="content" id="tab-ai">
+  <div style="background:#1a1a2e;color:#fff;border-radius:12px;padding:14px 16px;margin-bottom:14px;">
+    <div style="font-size:1rem;font-weight:700;">🤖 AI 도입 방향</div>
+    <div style="font-size:0.75rem;opacity:0.55;margin-top:3px;">대표님이 줄 스킬 · 내 활용법 · 도입 전 준비</div>
+  </div>
+
+  <div style="background:#fff;border-radius:12px;padding:16px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.05);">
+    <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#aaa;margin-bottom:12px;">🎁 대표님이 줄 스킬 & 내가 쓰는 법</div>
+    <div style="border-bottom:1px solid #f0f0f4;padding-bottom:12px;margin-bottom:12px;">
+      <div style="font-size:0.85rem;font-weight:700;color:#1a1a2e;margin-bottom:4px;">① 레퍼런스·인플루언서 발굴 스킬 (웹 기반)</div>
+      <div style="font-size:0.78rem;color:#555;line-height:1.6;margin-bottom:4px;">DB 12,687명 · CPV 상한가 자동 산출 · 경쟁 브랜드 역추적</div>
+      <div style="background:#f0fdf4;border-radius:6px;padding:8px 10px;font-size:0.78rem;color:#15803d;line-height:1.5;">💡 내 활용법: 브랜드별 시딩 전 후보 조회 → 검증된 리스트만 받아 최종 감각으로 선별</div>
+    </div>
+    <div style="border-bottom:1px solid #f0f0f4;padding-bottom:12px;margin-bottom:12px;">
+      <div style="font-size:0.85rem;font-weight:700;color:#1a1a2e;margin-bottom:4px;">② 국내 답장 자동화 (승인형으로 시작)</div>
+      <div style="font-size:0.78rem;color:#555;line-height:1.6;margin-bottom:4px;">초안 자동 생성 → 내가 승인 or 수정사유 반영 → 발송 → 100건 후 완전 자동화</div>
+      <div style="background:#f0fdf4;border-radius:6px;padding:8px 10px;font-size:0.78rem;color:#15803d;line-height:1.5;">💡 내 활용법: 대표님이 연결해주면 바로 시작 · 초안 보고 틀린 것만 수정사유 적기</div>
+    </div>
+    <div style="border-bottom:1px solid #f0f0f4;padding-bottom:12px;margin-bottom:12px;">
+      <div style="font-size:0.85rem;font-weight:700;color:#1a1a2e;margin-bottom:4px;">③ 촬영가이드·컷표·PDF 자동 생성</div>
+      <div style="font-size:0.78rem;color:#555;line-height:1.6;margin-bottom:4px;">첫 3초·가격공개 시점·NG 규칙 · 장면별 그림+글 PDF</div>
+      <div style="background:#f0fdf4;border-radius:6px;padding:8px 10px;font-size:0.78rem;color:#15803d;line-height:1.5;">💡 내 활용법: 브랜드 특성 입력 → PDF 받아 인플에게 전달</div>
+    </div>
+    <div style="border-bottom:1px solid #f0f0f4;padding-bottom:12px;margin-bottom:12px;">
+      <div style="font-size:0.85rem;font-weight:700;color:#1a1a2e;margin-bottom:4px;">④ D0 검수 · D+7 이탈 구간 분석</div>
+      <div style="font-size:0.78rem;color:#555;line-height:1.6;margin-bottom:4px;">영상 올라오면 자동 검수 · 7일 뒤 이탈 구간 → 다음 가이드 반영</div>
+      <div style="background:#f0fdf4;border-radius:6px;padding:8px 10px;font-size:0.78rem;color:#15803d;line-height:1.5;">💡 내 활용법: 가이드라인 벗어난 것만 직접 확인 (1~2번·3~5번·6~8번 장면 기준)</div>
+    </div>
+    <div>
+      <div style="font-size:0.85rem;font-weight:700;color:#1a1a2e;margin-bottom:4px;">⑤ 무보고 자동수집 + 금요일 복기 코칭</div>
+      <div style="font-size:0.78rem;color:#555;line-height:1.6;margin-bottom:4px;">GitHub·시트만 쓰면 자동 집계 · 금요일 최고·최저 영상 2편 3줄 복기</div>
+      <div style="background:#f0fdf4;border-radius:6px;padding:8px 10px;font-size:0.78rem;color:#15803d;line-height:1.5;">💡 내 활용법: 매일 Claude로 업무 기록하면 자동 연동 · 별도 보고 타이핑 없음</div>
+    </div>
+  </div>
+
+  <div style="background:#fff;border-radius:12px;padding:16px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.05);">
+    <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#aaa;margin-bottom:12px;">🧠 도입 전 — 내가 먼저 스스로 해볼 것들</div>
+    <div style="font-size:0.75rem;color:#aaa;margin-bottom:12px;">AI가 나를 학습하려면 내 판단 기준이 먼저 정리돼야 함</div>
+    <div style="border-bottom:1px solid #f0f0f4;padding-bottom:10px;margin-bottom:10px;font-size:0.82rem;line-height:1.6;">
+      <div style="font-weight:700;color:#1a1a2e;margin-bottom:3px;">1. 루프808 1차 실패 원인 — 내 생각 직접 정리</div>
+      <div style="color:#666;">4~5명 진행했다가 왜 안 됐는지 내 언어로 먼저 써보기. 그릴미 인터뷰 전에 가설 3가지 이상 세워두기</div>
+    </div>
+    <div style="border-bottom:1px solid #f0f0f4;padding-bottom:10px;margin-bottom:10px;font-size:0.82rem;line-height:1.6;">
+      <div style="font-weight:700;color:#1a1a2e;margin-bottom:3px;">2. 지금까지 내가 보낸 DM/답장 패턴 직접 복기</div>
+      <div style="color:#666;">어떤 말투로 보냈는지, 어떤 케이스에서 답장이 왔는지</div>
+    </div>
+    <div style="border-bottom:1px solid #f0f0f4;padding-bottom:10px;margin-bottom:10px;font-size:0.82rem;line-height:1.6;">
+      <div style="font-weight:700;color:#1a1a2e;margin-bottom:3px;">3. 영상 검수할 때 내 기준이 뭔지 써보기</div>
+      <div style="color:#666;">OK/NG 판단하는 나만의 기준 3~5개 정리</div>
+    </div>
+    <div style="border-bottom:1px solid #f0f0f4;padding-bottom:10px;margin-bottom:10px;font-size:0.82rem;line-height:1.6;">
+      <div style="font-weight:700;color:#1a1a2e;margin-bottom:3px;">4. 단가 협의 — 내 판단이 AI랑 얼마나 다른지 테스트</div>
+      <div style="color:#666;">실제 견적 2~3건에 CPV 10원·공유 200원 기준 직접 대입해보기</div>
+    </div>
+    <div style="font-size:0.82rem;line-height:1.6;">
+      <div style="font-weight:700;color:#1a1a2e;margin-bottom:3px;">5. 그릴미 심층 인터뷰 (공통 탭에 있음)</div>
+      <div style="color:#666;">위 1~4 정리 후 그릴미 스킬로 2~3시간 딥하게 진행</div>
+    </div>
+  </div>
+
+  <div style="background:#1a1a2e;color:#fff;border-radius:12px;padding:14px 16px;margin-bottom:12px;">
+    <div style="font-size:0.7rem;font-weight:700;letter-spacing:.07em;color:#a0a0cc;margin-bottom:6px;">BMW 원칙</div>
+    <div style="font-size:0.82rem;line-height:1.65;">
+      AI를 직접 구축하려 시간 쓰지 말 것.<br>
+      본부 도구를 가이드 받아서 깊게 대화하고 내 방식으로 다루는 법 익히기.<br>
+      <span style="opacity:0.6;">내가 집중할 것: 촬영 가이드 · 숏폼 기획 · 카피</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  const TOTAL = 21;
+  let done = 0;
+
+  function toggle(id) {
+    const el = document.getElementById(id);
+    const wasDone = el.classList.contains('done');
+    el.classList.toggle('done');
+    done += wasDone ? -1 : 1;
+    updateTotal();
+    save();
+  }
+
+  function updateTotal() {
+    document.getElementById('total-fill').style.width = (done / TOTAL * 100) + '%';
+    document.getElementById('total-cnt').textContent = done + ' / ' + TOTAL;
+  }
+
+  function switchTab(id) {
+    document.querySelectorAll('.tab').forEach((t, i) => {
+      t.classList.toggle('active', ['shoes','amp','conn','sot','loop','aust','hyoja','park','udaepo','common','ai'][i] === id);
+    });
+    document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+  }
+
+  function save() {
+    try {
+      const ids = ['t-amp1','t-amp2','t-amp3','t-amp4','t-conn1','t-conn2','t-s0','t-s00','t-s1','t-s2','t-s3','t-c1','t-c3','t-grm','t-c6','t-sot1','t-sot2','t-loop1','t-aust1','t-hyoja1','t-park1','t-udp1','t-udp2'];
+      const state = {};
+      ids.forEach(id => { state[id] = document.getElementById(id)?.classList.contains('done') || false; });
+      localStorage.setItem('tasks_1217', JSON.stringify(state));
+    } catch(e) {}
+  }
+
+  function load() {
+    try {
+      const state = JSON.parse(localStorage.getItem('tasks_1217') || '{}');
+      Object.entries(state).forEach(([id, isDone]) => {
+        if (isDone) { document.getElementById(id)?.classList.add('done'); done++; }
+      });
+      updateTotal();
+    } catch(e) {}
+  }
+
+  load();
+</script>
+
+</body>
+</html>
