@@ -42,7 +42,9 @@
     gap: 2px;
     overflow-x: auto;
     white-space: nowrap;
+    scrollbar-width: none;
   }
+  .tabs::-webkit-scrollbar { display: none; }
   .tab {
     padding: 11px 14px;
     font-size: 0.82rem;
@@ -144,16 +146,17 @@
   <div class="prog-wrap">
     <div class="prog-track"><div class="prog-fill" id="total-fill" style="width:0%"></div></div>
   </div>
-  <span class="prog-cnt" id="total-cnt">0 / 21</span>
+  <span class="prog-cnt" id="total-cnt">0 / 23</span>
 </div>
 
 <div class="tabs">
-  <div class="tab active" onclick="switchTab('shoes')">👟 착한구두</div>
+  <div class="tab active" onclick="switchTab('all')">🗂 전체</div>
+  <div class="tab" onclick="switchTab('shoes')">👟 착한구두</div>
   <div class="tab" onclick="switchTab('amp')">💊 앰플</div>
   <div class="tab" onclick="switchTab('conn')">🔗 커넥팅</div>
   <div class="tab" onclick="switchTab('sot')">🍲 솔고집</div>
   <div class="tab" onclick="switchTab('loop')">🔁 루프808</div>
-  <div class="tab" onclick="switchTab('aust')">🇦🇹 오스트리아애플</div>
+  <div class="tab" onclick="switchTab('aust')">🇦🇹 오스트리아앰플</div>
   <div class="tab" onclick="switchTab('hyoja')">🏠 효자동</div>
   <div class="tab" onclick="switchTab('park')">🥩 박신혜양대생</div>
   <div class="tab" onclick="switchTab('udaepo')">🍺 우대포</div>
@@ -161,15 +164,227 @@
   <div class="tab" onclick="switchTab('ai')">🤖 AI 도입</div>
 </div>
 
-<!-- 착한구두 -->
-<div class="content active" id="tab-shoes">
+<!-- ===== 전체 태스크 (급한 순) ===== -->
+<div class="content active" id="tab-all">
+  <div class="brand-header">
+    <div class="name">🗂 전체 태스크 — 급한 순</div>
+    <div class="desc">체크하면 브랜드 탭에도 자동 반영됨</div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🔴 오늘 (12/17)</div>
+    <div class="task" data-tid="amp1" onclick="toggle('amp1')">
+      <div class="circle"></div>
+      <div class="task-body">
+        <div class="task-title">현재 조회수 · 결과 수치 정리</div>
+        <div class="task-meta">💊 앰플레이그라운드 · 현재 시즌 성과 데이터 취합</div>
+      </div>
+      <span class="badge red">오늘</span>
+    </div>
+    <div class="task" data-tid="amp2" onclick="toggle('amp2')">
+      <div class="circle"></div>
+      <div class="task-body">
+        <div class="task-title">결과 슬랙 보고</div>
+        <div class="task-meta">💊 앰플레이그라운드 · 대표가 현황 파악할 수 있도록</div>
+      </div>
+      <span class="badge red">오늘</span>
+    </div>
+    <div class="task" data-tid="amp3" onclick="toggle('amp3')">
+      <div class="circle"></div>
+      <div class="task-body">
+        <div class="task-title">입금 처리</div>
+        <div class="task-meta">💊 앰플레이그라운드 · 정산 입금</div>
+      </div>
+      <span class="badge red">오늘</span>
+    </div>
+    <div class="task" data-tid="amp4" onclick="toggle('amp4')">
+      <div class="circle"></div>
+      <div class="task-body">
+        <div class="task-title">서울권 추가 시딩 — 일정 확정</div>
+        <div class="task-meta">💊 앰플레이그라운드 · 20일 촬영 목표, 오늘까지 일정 잡기</div>
+      </div>
+      <span class="badge red">오늘 마감</span>
+    </div>
+    <div class="task" data-tid="c1" onclick="toggle('c1')">
+      <div class="circle"></div>
+      <div class="task-body">
+        <div class="task-title">업무 타임라인 정리 → 슬랙 보고</div>
+        <div class="task-meta">📋 공통 · 대표가 현황 파악할 수 있게</div>
+      </div>
+      <span class="badge red">오늘</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🟠 18일까지 (12/18)</div>
+    <div class="task" data-tid="conn1" onclick="toggle('conn1')">
+      <div class="circle"></div>
+      <div class="task-body">
+        <div class="task-title">커넥팅 잘 된 이유 분석</div>
+        <div class="task-meta">🔗 커넥팅 · 우리 콘텐츠와 뭐가 다른지 비교</div>
+      </div>
+      <span class="badge orange">18일</span>
+    </div>
+    <div class="task" data-tid="conn2" onclick="toggle('conn2')">
+      <div class="circle"></div>
+      <div class="task-body">
+        <div class="task-title">분석 내용 슬랙 보고</div>
+        <div class="task-meta">🔗 커넥팅 · 대표 확인 후 댓글로 소통 예정</div>
+      </div>
+      <span class="badge orange">18일</span>
+    </div>
+    <div class="task" data-tid="sot1" onclick="toggle('sot1')">
+      <div class="circle"></div>
+      <div class="task-body">
+        <div class="task-title">가이드라인 강화</div>
+        <div class="task-meta">🍲 솔고집 · 콘텐츠 가이드라인 작성·강화</div>
+      </div>
+      <span class="badge orange">18일</span>
+    </div>
+    <div class="task" data-tid="sot2" onclick="toggle('sot2')">
+      <div class="circle"></div>
+      <div class="task-body">
+        <div class="task-title">메뉴 비주얼 개선</div>
+        <div class="task-meta">🍲 솔고집 · 메뉴 비주얼 콘텐츠 방향 개선</div>
+      </div>
+      <span class="badge orange">18일</span>
+    </div>
+    <div class="task" data-tid="loop1" onclick="toggle('loop1')">
+      <div class="circle"></div>
+      <div class="task-body">
+        <div class="task-title">가이드 제작</div>
+        <div class="task-meta">🔁 루프808 · 콘텐츠 가이드 제작</div>
+      </div>
+      <span class="badge orange">18일</span>
+    </div>
+    <div class="task" data-tid="aust1" onclick="toggle('aust1')">
+      <div class="circle"></div>
+      <div class="task-body">
+        <div class="task-title">가이드 제작</div>
+        <div class="task-meta">🇦🇹 오스트리아앰플 · 콘텐츠 가이드 제작</div>
+      </div>
+      <span class="badge orange">18일</span>
+    </div>
+    <div class="task" data-tid="c3" onclick="toggle('c3')">
+      <div class="circle"></div>
+      <div class="task-body">
+        <div class="task-title">국내 업무 마무리</div>
+        <div class="task-meta">📋 공통 · CS 과부하, 최대한 빠르게</div>
+      </div>
+      <span class="badge orange">빠르게</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🟡 이번 주</div>
+    <div class="task" data-tid="grm" onclick="toggle('grm')">
+      <div class="circle"></div>
+      <div class="task-body">
+        <div class="task-title">그릴미 스킬 심층 인터뷰 (2~3시간)</div>
+        <div class="task-meta">📋 공통 · 깃허브 그릴미 스킬 활용, 8문항 딥하게</div>
+      </div>
+      <span class="badge yellow">이번 주</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🟠 12/31까지</div>
+    <div class="task" data-tid="s1" onclick="toggle('s1')">
+      <div class="circle"></div>
+      <div class="task-body">
+        <div class="task-title">착장 + 신발 착용 모습 중심 가이드 수정</div>
+        <div class="task-meta">👟 착한구두 · 브이로그 → 저장급 콘텐츠로 전환</div>
+      </div>
+      <span class="badge red">우선</span>
+    </div>
+    <div class="task" data-tid="s2" onclick="toggle('s2')">
+      <div class="circle"></div>
+      <div class="task-body">
+        <div class="task-title">시청 완료율(시곤) 개선 방안 마련</div>
+        <div class="task-meta">👟 착한구두 · 저장·댓글은 나오나 매출 연결 안 됨</div>
+      </div>
+      <span class="badge red">우선</span>
+    </div>
+    <div class="task" data-tid="s0" onclick="toggle('s0')">
+      <div class="circle"></div>
+      <div class="task-body">
+        <div class="task-title">샤오홍슈 가이드 수정</div>
+        <div class="task-meta">👟 착한구두 · 샤오홍슈 맞춤 가이드</div>
+      </div>
+      <span class="badge orange">12/31</span>
+    </div>
+    <div class="task" data-tid="s00" onclick="toggle('s00')">
+      <div class="circle"></div>
+      <div class="task-body">
+        <div class="task-title">인스타그램 일본 온오프라인 가이드 수정</div>
+        <div class="task-meta">👟 착한구두 · 일본 온오프라인 맞춤</div>
+      </div>
+      <span class="badge orange">12/31</span>
+    </div>
+    <div class="task" data-tid="s3" onclick="toggle('s3')">
+      <div class="circle"></div>
+      <div class="task-body">
+        <div class="task-title">봄 상품 콘텐츠 1~2월 초 미리 준비</div>
+        <div class="task-meta">👟 착한구두 · 설 기준으로 봄 상품 플레이스 미리 깔기</div>
+      </div>
+      <span class="badge orange">1~2월</span>
+    </div>
+    <div class="task" data-tid="hyoja1" onclick="toggle('hyoja1')">
+      <div class="circle"></div>
+      <div class="task-body">
+        <div class="task-title">가이드라인 제작</div>
+        <div class="task-meta">🏠 효자동 · 콘텐츠 가이드라인 제작</div>
+      </div>
+      <span class="badge orange">12/31</span>
+    </div>
+    <div class="task" data-tid="park1" onclick="toggle('park1')">
+      <div class="circle"></div>
+      <div class="task-body">
+        <div class="task-title">가이드라인 제작</div>
+        <div class="task-meta">🥩 박신혜양대생 · 콘텐츠 가이드라인 제작</div>
+      </div>
+      <span class="badge orange">12/31</span>
+    </div>
+    <div class="task" data-tid="udp1" onclick="toggle('udp1')">
+      <div class="circle"></div>
+      <div class="task-body">
+        <div class="task-title">메뉴 기획</div>
+        <div class="task-meta">🍺 우대포 · 메뉴 콘텐츠 기획</div>
+      </div>
+      <span class="badge orange">12/31</span>
+    </div>
+    <div class="task" data-tid="udp2" onclick="toggle('udp2')">
+      <div class="circle"></div>
+      <div class="task-body">
+        <div class="task-title">가이드라인 제작</div>
+        <div class="task-meta">🍺 우대포 · 콘텐츠 가이드라인 제작</div>
+      </div>
+      <span class="badge orange">12/31</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🔵 꾸준히</div>
+    <div class="task" data-tid="c6" onclick="toggle('c6')">
+      <div class="circle"></div>
+      <div class="task-body">
+        <div class="task-title">Claude와 대화하면서 업무 기록 남기기</div>
+        <div class="task-meta">📋 공통 · GitHub·시트 작업 시 AI 기본 도구 활용</div>
+      </div>
+      <span class="badge blue">지속</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 착한구두 ===== -->
+<div class="content" id="tab-shoes">
   <div class="brand-header">
     <div class="name">👟 착한구두</div>
     <div class="desc">12/16 회의 · 콘텐츠 방향 개선</div>
   </div>
   <div class="section">
     <div class="section-title">🔴 우선</div>
-    <div class="task" id="t-s0" onclick="toggle('t-s0')">
+    <div class="task" data-tid="s0" onclick="toggle('s0')">
       <div class="circle"></div>
       <div class="task-body">
         <div class="task-title">샤오홍슈 가이드 수정</div>
@@ -177,7 +392,7 @@
       </div>
       <span class="badge orange">12/31까지</span>
     </div>
-    <div class="task" id="t-s00" onclick="toggle('t-s00')">
+    <div class="task" data-tid="s00" onclick="toggle('s00')">
       <div class="circle"></div>
       <div class="task-body">
         <div class="task-title">인스타그램 일본 온오프라인 가이드 수정</div>
@@ -185,7 +400,7 @@
       </div>
       <span class="badge orange">12/31까지</span>
     </div>
-    <div class="task" id="t-s1" onclick="toggle('t-s1')">
+    <div class="task" data-tid="s1" onclick="toggle('s1')">
       <div class="circle"></div>
       <div class="task-body">
         <div class="task-title">착장 + 신발 착용 모습 중심으로 가이드 수정</div>
@@ -193,7 +408,7 @@
       </div>
       <span class="badge red">우선</span>
     </div>
-    <div class="task" id="t-s2" onclick="toggle('t-s2')">
+    <div class="task" data-tid="s2" onclick="toggle('s2')">
       <div class="circle"></div>
       <div class="task-body">
         <div class="task-title">시청 완료율(시곤) 개선 방안 마련</div>
@@ -204,7 +419,7 @@
   </div>
   <div class="section">
     <div class="section-title">🟠 이번 주~1월</div>
-    <div class="task" id="t-s3" onclick="toggle('t-s3')">
+    <div class="task" data-tid="s3" onclick="toggle('s3')">
       <div class="circle"></div>
       <div class="task-body">
         <div class="task-title">봄 상품 콘텐츠 1~2월 초 미리 준비</div>
@@ -215,7 +430,7 @@
   </div>
 </div>
 
-<!-- 앰플레이그라운드 -->
+<!-- ===== 앰플레이그라운드 ===== -->
 <div class="content" id="tab-amp">
   <div class="brand-header">
     <div class="name">💊 앰플레이그라운드</div>
@@ -223,7 +438,7 @@
   </div>
   <div class="section">
     <div class="section-title">🔴 긴급 — 오늘</div>
-    <div class="task" id="t-amp1" onclick="toggle('t-amp1')">
+    <div class="task" data-tid="amp1" onclick="toggle('amp1')">
       <div class="circle"></div>
       <div class="task-body">
         <div class="task-title">현재 조회수 · 결과 수치 정리</div>
@@ -231,7 +446,7 @@
       </div>
       <span class="badge red">오늘</span>
     </div>
-    <div class="task" id="t-amp2" onclick="toggle('t-amp2')">
+    <div class="task" data-tid="amp2" onclick="toggle('amp2')">
       <div class="circle"></div>
       <div class="task-body">
         <div class="task-title">결과 슬랙 보고</div>
@@ -239,7 +454,7 @@
       </div>
       <span class="badge red">오늘</span>
     </div>
-    <div class="task" id="t-amp3" onclick="toggle('t-amp3')">
+    <div class="task" data-tid="amp3" onclick="toggle('amp3')">
       <div class="circle"></div>
       <div class="task-body">
         <div class="task-title">입금 처리</div>
@@ -247,7 +462,7 @@
       </div>
       <span class="badge red">오늘</span>
     </div>
-    <div class="task" id="t-amp4" onclick="toggle('t-amp4')">
+    <div class="task" data-tid="amp4" onclick="toggle('amp4')">
       <div class="circle"></div>
       <div class="task-body">
         <div class="task-title">서울권 추가 시딩 — 일정 확정</div>
@@ -258,7 +473,7 @@
   </div>
 </div>
 
-<!-- 커넥팅 -->
+<!-- ===== 커넥팅 ===== -->
 <div class="content" id="tab-conn">
   <div class="brand-header">
     <div class="name">🔗 커넥팅</div>
@@ -266,7 +481,7 @@
   </div>
   <div class="section">
     <div class="section-title">🟠 18일까지</div>
-    <div class="task" id="t-conn1" onclick="toggle('t-conn1')">
+    <div class="task" data-tid="conn1" onclick="toggle('conn1')">
       <div class="circle"></div>
       <div class="task-body">
         <div class="task-title">커넥팅 잘 된 이유 분석</div>
@@ -274,7 +489,7 @@
       </div>
       <span class="badge orange">18일까지</span>
     </div>
-    <div class="task" id="t-conn2" onclick="toggle('t-conn2')">
+    <div class="task" data-tid="conn2" onclick="toggle('conn2')">
       <div class="circle"></div>
       <div class="task-body">
         <div class="task-title">분석 내용 슬랙 보고</div>
@@ -285,7 +500,7 @@
   </div>
 </div>
 
-<!-- 솔고집 -->
+<!-- ===== 솔고집 ===== -->
 <div class="content" id="tab-sot">
   <div class="brand-header">
     <div class="name">🍲 솔고집</div>
@@ -293,7 +508,7 @@
   </div>
   <div class="section">
     <div class="section-title">🔴 18일까지</div>
-    <div class="task" id="t-sot1" onclick="toggle('t-sot1')">
+    <div class="task" data-tid="sot1" onclick="toggle('sot1')">
       <div class="circle"></div>
       <div class="task-body">
         <div class="task-title">가이드라인 강화</div>
@@ -301,7 +516,7 @@
       </div>
       <span class="badge red">18일</span>
     </div>
-    <div class="task" id="t-sot2" onclick="toggle('t-sot2')">
+    <div class="task" data-tid="sot2" onclick="toggle('sot2')">
       <div class="circle"></div>
       <div class="task-body">
         <div class="task-title">메뉴 비주얼 개선</div>
@@ -312,7 +527,7 @@
   </div>
 </div>
 
-<!-- 루프808 -->
+<!-- ===== 루프808 ===== -->
 <div class="content" id="tab-loop">
   <div class="brand-header">
     <div class="name">🔁 루프808</div>
@@ -320,7 +535,7 @@
   </div>
   <div class="section">
     <div class="section-title">🔴 18일까지</div>
-    <div class="task" id="t-loop1" onclick="toggle('t-loop1')">
+    <div class="task" data-tid="loop1" onclick="toggle('loop1')">
       <div class="circle"></div>
       <div class="task-body">
         <div class="task-title">가이드 제작</div>
@@ -331,15 +546,15 @@
   </div>
 </div>
 
-<!-- 오스트리아앰플 -->
+<!-- ===== 오스트리아앰플 ===== -->
 <div class="content" id="tab-aust">
   <div class="brand-header">
-    <div class="name">🇪🇸 오스트리아앰플</div>
+    <div class="name">🇦🇹 오스트리아앰플</div>
     <div class="desc">18일까지</div>
   </div>
   <div class="section">
     <div class="section-title">🔴 18일까지</div>
-    <div class="task" id="t-aust1" onclick="toggle('t-aust1')">
+    <div class="task" data-tid="aust1" onclick="toggle('aust1')">
       <div class="circle"></div>
       <div class="task-body">
         <div class="task-title">가이드 제작</div>
@@ -350,7 +565,7 @@
   </div>
 </div>
 
-<!-- 효자동 -->
+<!-- ===== 효자동 ===== -->
 <div class="content" id="tab-hyoja">
   <div class="brand-header">
     <div class="name">🏠 효자동</div>
@@ -358,7 +573,7 @@
   </div>
   <div class="section">
     <div class="section-title">🟠 12/31까지</div>
-    <div class="task" id="t-hyoja1" onclick="toggle('t-hyoja1')">
+    <div class="task" data-tid="hyoja1" onclick="toggle('hyoja1')">
       <div class="circle"></div>
       <div class="task-body">
         <div class="task-title">가이드라인 제작</div>
@@ -369,7 +584,7 @@
   </div>
 </div>
 
-<!-- 박신혜양대생 -->
+<!-- ===== 박신혜양대생 ===== -->
 <div class="content" id="tab-park">
   <div class="brand-header">
     <div class="name">🥩 박신혜양대생</div>
@@ -377,7 +592,7 @@
   </div>
   <div class="section">
     <div class="section-title">🟠 12/31까지</div>
-    <div class="task" id="t-park1" onclick="toggle('t-park1')">
+    <div class="task" data-tid="park1" onclick="toggle('park1')">
       <div class="circle"></div>
       <div class="task-body">
         <div class="task-title">가이드라인 제작</div>
@@ -388,7 +603,7 @@
   </div>
 </div>
 
-<!-- 우대포 -->
+<!-- ===== 우대포 ===== -->
 <div class="content" id="tab-udaepo">
   <div class="brand-header">
     <div class="name">🍺 우대포</div>
@@ -396,7 +611,7 @@
   </div>
   <div class="section">
     <div class="section-title">🟠 12/31까지</div>
-    <div class="task" id="t-udp1" onclick="toggle('t-udp1')">
+    <div class="task" data-tid="udp1" onclick="toggle('udp1')">
       <div class="circle"></div>
       <div class="task-body">
         <div class="task-title">메뉴 기획</div>
@@ -404,7 +619,7 @@
       </div>
       <span class="badge orange">12/31</span>
     </div>
-    <div class="task" id="t-udp2" onclick="toggle('t-udp2')">
+    <div class="task" data-tid="udp2" onclick="toggle('udp2')">
       <div class="circle"></div>
       <div class="task-body">
         <div class="task-title">가이드라인 제작</div>
@@ -415,7 +630,7 @@
   </div>
 </div>
 
-<!-- 공통 -->
+<!-- ===== 공통 ===== -->
 <div class="content" id="tab-common">
   <div class="brand-header">
     <div class="name">📋 공통 업무</div>
@@ -423,7 +638,7 @@
   </div>
   <div class="section">
     <div class="section-title">🔴 오늘</div>
-    <div class="task" id="t-c1" onclick="toggle('t-c1')">
+    <div class="task" data-tid="c1" onclick="toggle('c1')">
       <div class="circle"></div>
       <div class="task-body">
         <div class="task-title">업무 타임라인 정리 → 슬랙 보고</div>
@@ -434,7 +649,7 @@
   </div>
   <div class="section">
     <div class="section-title">🟠 이번 주</div>
-    <div class="task" id="t-c3" onclick="toggle('t-c3')">
+    <div class="task" data-tid="c3" onclick="toggle('c3')">
       <div class="circle"></div>
       <div class="task-body">
         <div class="task-title">국내 업무 마무리</div>
@@ -442,7 +657,7 @@
       </div>
       <span class="badge orange">빠르게</span>
     </div>
-    <div class="task" id="t-grm" onclick="toggle('t-grm')">
+    <div class="task" data-tid="grm" onclick="toggle('grm')">
       <div class="circle"></div>
       <div class="task-body">
         <div class="task-title">그릴미 스킬 심층 인터뷰 (2~3시간)</div>
@@ -453,7 +668,7 @@
   </div>
   <div class="section">
     <div class="section-title">🟡 꾸준히</div>
-    <div class="task" id="t-c6" onclick="toggle('t-c6')">
+    <div class="task" data-tid="c6" onclick="toggle('c6')">
       <div class="circle"></div>
       <div class="task-body">
         <div class="task-title">Claude와 대화하면서 업무 기록 남기기</div>
@@ -464,7 +679,7 @@
   </div>
 </div>
 
-<!-- AI 도입 방향 -->
+<!-- ===== AI 도입 방향 ===== -->
 <div class="content" id="tab-ai">
   <div style="background:#1a1a2e;color:#fff;border-radius:12px;padding:14px 16px;margin-bottom:14px;">
     <div style="font-size:1rem;font-weight:700;">🤖 AI 도입 방향</div>
@@ -472,7 +687,7 @@
   </div>
 
   <div style="background:#fff;border-radius:12px;padding:16px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.05);">
-    <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#aaa;margin-bottom:12px;">🎁 대표님이 줄 스킬 & 내가 쓰는 법</div>
+    <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#aaa;margin-bottom:12px;">🎁 대표님이 줄 스킬 &amp; 내가 쓰는 법</div>
     <div style="border-bottom:1px solid #f0f0f4;padding-bottom:12px;margin-bottom:12px;">
       <div style="font-size:0.85rem;font-weight:700;color:#1a1a2e;margin-bottom:4px;">① 레퍼런스·인플루언서 발굴 스킬 (웹 기반)</div>
       <div style="font-size:0.78rem;color:#555;line-height:1.6;margin-bottom:4px;">DB 12,687명 · CPV 상한가 자동 산출 · 경쟁 브랜드 역추적</div>
@@ -536,26 +751,35 @@
 </div>
 
 <script>
-  const TOTAL = 21;
-  let done = 0;
+  const TASK_IDS = ['amp1','amp2','amp3','amp4','conn1','conn2','s0','s00','s1','s2','s3','c1','c3','grm','c6','sot1','sot2','loop1','aust1','hyoja1','park1','udp1','udp2'];
+  const TOTAL = TASK_IDS.length;
+  const doneSet = new Set();
 
-  function toggle(id) {
-    const el = document.getElementById(id);
-    const wasDone = el.classList.contains('done');
-    el.classList.toggle('done');
-    done += wasDone ? -1 : 1;
+  const TAB_KEYS = ['all','shoes','amp','conn','sot','loop','aust','hyoja','park','udaepo','common','ai'];
+
+  function toggle(tid) {
+    if (doneSet.has(tid)) {
+      doneSet.delete(tid);
+    } else {
+      doneSet.add(tid);
+    }
+    // 같은 data-tid를 가진 모든 요소(전체탭 + 브랜드탭) 동시 업데이트
+    document.querySelectorAll('[data-tid="' + tid + '"]').forEach(el => {
+      el.classList.toggle('done', doneSet.has(tid));
+    });
     updateTotal();
     save();
   }
 
   function updateTotal() {
-    document.getElementById('total-fill').style.width = (done / TOTAL * 100) + '%';
-    document.getElementById('total-cnt').textContent = done + ' / ' + TOTAL;
+    const cnt = doneSet.size;
+    document.getElementById('total-fill').style.width = (cnt / TOTAL * 100) + '%';
+    document.getElementById('total-cnt').textContent = cnt + ' / ' + TOTAL;
   }
 
   function switchTab(id) {
     document.querySelectorAll('.tab').forEach((t, i) => {
-      t.classList.toggle('active', ['shoes','amp','conn','sot','loop','aust','hyoja','park','udaepo','common','ai'][i] === id);
+      t.classList.toggle('active', TAB_KEYS[i] === id);
     });
     document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
     document.getElementById('tab-' + id).classList.add('active');
@@ -563,18 +787,18 @@
 
   function save() {
     try {
-      const ids = ['t-amp1','t-amp2','t-amp3','t-amp4','t-conn1','t-conn2','t-s0','t-s00','t-s1','t-s2','t-s3','t-c1','t-c3','t-grm','t-c6','t-sot1','t-sot2','t-loop1','t-aust1','t-hyoja1','t-park1','t-udp1','t-udp2'];
-      const state = {};
-      ids.forEach(id => { state[id] = document.getElementById(id)?.classList.contains('done') || false; });
-      localStorage.setItem('tasks_1217', JSON.stringify(state));
+      localStorage.setItem('tasks_1217', JSON.stringify([...doneSet]));
     } catch(e) {}
   }
 
   function load() {
     try {
-      const state = JSON.parse(localStorage.getItem('tasks_1217') || '{}');
-      Object.entries(state).forEach(([id, isDone]) => {
-        if (isDone) { document.getElementById(id)?.classList.add('done'); done++; }
+      const saved = JSON.parse(localStorage.getItem('tasks_1217') || '[]');
+      saved.forEach(tid => {
+        if (TASK_IDS.includes(tid)) {
+          doneSet.add(tid);
+          document.querySelectorAll('[data-tid="' + tid + '"]').forEach(el => el.classList.add('done'));
+        }
       });
       updateTotal();
     } catch(e) {}
